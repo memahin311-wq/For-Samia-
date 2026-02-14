@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Dear Samia</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .page {
+            position: absolute;
+            width: 90%;
+            max-width: 450px;
+            height: 85vh;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+            transform: scale(0.7) rotate(-5deg);
+            pointer-events: none;
+            box-sizing: border-box;
+        }
+        .page.active {
+            opacity: 1;
+            transform: scale(1) rotate(0deg);
+            pointer-events: auto;
+        }
+        .img-container {
+            width: 100%;
+            height: 280px;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            border: 4px solid #fff;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .sticker {
+            width: 70px;
+            cursor: pointer;
+            transition: transform 0.3s;
+            margin: 15px;
+        }
+        .sticker:hover {
+            transform: scale(1.4) rotate(15deg);
+        }
+        .btn-next {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+        .surprise-text {
+            color: #ff4d6d;
+            font-weight: bold;
+            height: 25px;
+            margin-top: 10px;
+            font-size: 18px;
+            opacity: 0;
+            transition: 0.5s;
+        }
+        h1 { color: #ff4d6d; font-size: 22px; margin: 10px 0; }
+        p { color: #666; font-size: 15px; line-height: 1.5; }
+    </style>
+</head>
+<body>
+
+    <div class="page active" id="p1">
+        <div class="img-container"><img src="1000018008.jpg" alt="Samia's Photo 1"></div>
+        <h1>Hey Samia! ❤️</h1>
+        <p>I still remember the moment you entered my life. Since then, everything has been so much better. 💖</p>
+        <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f49d/512.gif" class="sticker" onclick="showMsg('p1', 'Samia, you are my sunshine!')">
+        <div class="surprise-text" id="s-p1"></div>
+        <button class="btn-next" onclick="go(2)">Next Surprise ✨</button>
+    </div>
+
+    <div class="page" id="p2">
+        <div class="img-container"><img src="1000018011.jpg" alt="Samia's Photo 2"></div>
+        <h1>That Smile, Samia!</h1>
+        <p>Your smile is my favorite thing in the world. It can make any bad day bright again! 😊</p>
+        <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f60d/512.gif" class="sticker" onclick="showMsg('p2', 'I love your smile, Samia!')">
+        <div class="surprise-text" id="s-p2"></div>
+        <button class="btn-next" onclick="go(3)">More Memories...</button>
+    </div>
+
+    <div class="page" id="p3">
+        <div class="img-container"><img src="1000017986.jpg" alt="Samia's Photo 3"></div>
+        <h1>Our Journey Together</h1>
+        <p>Samia, every second spent with you feels like a beautiful dream come true. 📖</p>
+        <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f496/512.gif" class="sticker" onclick="showMsg('p3', 'You are my happy place, Samia!')">
+        <div class="surprise-text" id="s-p3"></div>
+        <button class="btn-next" onclick="go(4)">Keep Going ❤️</button>
+    </div>
+
+    <div class="page" id="p4">
+        <div class="img-container"><img src="1000017998.jpg" alt="Samia's Photo 4"></div>
+        <h1>To My Special Girl</h1>
+        <p>Samia, you are kind, beautiful, and absolutely perfect just the way you are. ✨</p>
+        <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f490/512.gif" class="sticker" onclick="showMsg('p4', 'You are my world, Samia!')">
+        <div class="surprise-text" id="s-p4"></div>
+        <button class="btn-next" onclick="go(5)">One Last Thing...</button>
+    </div>
+
+    <div class="page" id="p5">
+        <div class="img-container"><img src="1000017984.jpg" alt="Samia's Photo 5"></div>
+        <h1>Forever Yours, Samia</h1>
+        <p>No matter where we go, I will always be by your side. I love you! ❤️</p>
+        <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f48f/512.gif" class="sticker" onclick="showMsg('p5', 'Happy Valentine\'s Day, Samia!')">
+        <div class="surprise-text" id="s-p5"></div>
+        <h2 style="color: #ff4d6d; margin-top: 10px;">Happy Valentine's Day! 🌹</h2>
+    </div>
+
+    <script>
+        function go(pageNum) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('p' + pageNum).classList.add('active');
+        }
+
+        function showMsg(pageId, text) {
+            const display = document.getElementById('s-' + pageId);
+            display.innerText = text;
+            display.style.opacity = 1;
+        }
+    </script>
+</body>
+</html>
